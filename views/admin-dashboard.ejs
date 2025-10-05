@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - SAP Travel System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --sap-blue: #0a6ed1;
+      --sap-dark-blue: #0854a0;
+      --sap-light-gray: #f7f7f7;
+      --sap-border: #d9d9d9;
+      --sap-green: #107e3e;
+      --sap-red: #bb0000;
+      --sap-yellow: #e9730c;
+    }
+    body {
+      background-color: var(--sap-light-gray);
+      font-family: '72', Arial, sans-serif;
+    }
+    .navbar {
+      background-color: var(--sap-blue);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      color: white !important;
+      font-weight: 600;
+    }
+    .card {
+      border: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+      border-radius: 8px;
+    }
+    .card-header {
+      background-color: white;
+      border-bottom: 2px solid var(--sap-blue);
+      font-weight: 600;
+      padding: 1.25rem;
+    }
+    .table {
+      background-color: white;
+    }
+    .badge-pending {
+      background-color: var(--sap-yellow);
+    }
+    .badge-approved {
+      background-color: var(--sap-green);
+    }
+    .badge-rejected {
+      background-color: var(--sap-red);
+    }
+    .btn-approve {
+      background-color: var(--sap-green);
+      border-color: var(--sap-green);
+      color: white;
+    }
+    .btn-approve:hover {
+      background-color: #0d6b34;
+      border-color: #0d6b34;
+      color: white;
+    }
+    .btn-reject {
+      background-color: var(--sap-red);
+      border-color: var(--sap-red);
+      color: white;
+    }
+    .btn-reject:hover {
+      background-color: #a00000;
+      border-color: #a00000;
+      color: white;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+    }
+    .nav-link:hover {
+      color: white !important;
+    }
+    .stats-card {
+      border-left: 4px solid var(--sap-blue);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-airplane-fill me-2"></i>SAP Travel Request System
+      </a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/">Employee Form</a>
+        <a class="nav-link active" href="/admin">Admin Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="card-body">
+            <h6 class="text-muted">Total Requests</h6>
+            <h2><%= requests.length %></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card stats-card" style="border-left-color: var(--sap-yellow)">
+          <div class="card-body">
+            <h6 class="text-muted">Pending</h6>
+            <h2><%= requests.filter(r => r.status === 'Pending').length %></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card stats-card" style="border-left-color: var(--sap-green)">
+          <div class="card-body">
+            <h6 class="text-muted">Approved</h6>
+            <h2><%= requests.filter(r => r.status === 'Approved').length %></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <i class="bi bi-list-check me-2"></i>Travel Request Management
+      </div>
+      <div class="card-body p-0">
+        <% if (requests.length === 0) { %>
+          <div class="text-center p-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="text-muted mt-3">No travel requests found</p>
+          </div>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Destination</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% requests.forEach(request => { %>
+                  <tr>
+                    <td><strong><%= request.employeeName %></strong></td>
+                    <td><%= request.destination %></td>
+                    <td><%= new Date(request.startDate).toLocaleDateString() %></td>
+                    <td><%= new Date(request.endDate).toLocaleDateString() %></td>
+                    <td><%= request.purpose.substring(0, 50) %><%= request.purpose.length > 50 ? '...' : '' %></td>
+                    <td>
+                      <span class="badge badge-<%= request.status.toLowerCase() %>">
+                        <%= request.status %>
+                      </span>
+                    </td>
+                    <td>
+                      <% if (request.status === 'Pending') { %>
+                        <form action="/approve/<%= request._id %>?_method=PUT" method="POST" style="display: inline;">
+                          <button type="submit" class="btn btn-sm btn-approve">
+                            <i class="bi bi-check-circle"></i> Approve
+                          </button>
+                        </form>
+                        <form action="/reject/<%= request._id %>?_method=PUT" method="POST" style="display: inline;">
+                          <button type="submit" class="btn btn-sm btn-reject">
+                            <i class="bi bi-x-circle"></i> Reject
+                          </button>
+                        </form>
+                      <% } else { %>
+                        <span class="text-muted">No action</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="text-center mt-3 mb-4">
+      <small class="text-muted">SAP Travel Request System - Prototype v1.0</small>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

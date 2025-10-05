@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - SAP Travel System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --sap-blue: #0a6ed1;
+      --sap-dark-blue: #0854a0;
+      --sap-light-gray: #f7f7f7;
+      --sap-border: #d9d9d9;
+    }
+    body {
+      background-color: var(--sap-light-gray);
+      font-family: '72', Arial, sans-serif;
+    }
+    .navbar {
+      background-color: var(--sap-blue);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      color: white !important;
+      font-weight: 600;
+    }
+    .card {
+      border: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+      border-radius: 8px;
+    }
+    .card-header {
+      background-color: white;
+      border-bottom: 2px solid var(--sap-blue);
+      font-weight: 600;
+      padding: 1.25rem;
+    }
+    .btn-primary {
+      background-color: var(--sap-blue);
+      border-color: var(--sap-blue);
+    }
+    .btn-primary:hover {
+      background-color: var(--sap-dark-blue);
+      border-color: var(--sap-dark-blue);
+    }
+    .form-label {
+      font-weight: 500;
+      color: #32363a;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+    }
+    .nav-link:hover {
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-airplane-fill me-2"></i>SAP Travel Request System
+      </a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/">Employee Form</a>
+        <a class="nav-link" href="/admin">Admin Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header">
+            <i class="bi bi-file-earmark-text me-2"></i>New Travel Request
+          </div>
+          <div class="card-body p-4">
+            <form action="/create" method="POST">
+              <div class="mb-3">
+                <label for="employeeName" class="form-label">Employee Name</label>
+                <input type="text" class="form-control" id="employeeName" name="employeeName" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="destination" class="form-label">Destination</label>
+                <input type="text" class="form-control" id="destination" name="destination" required>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="startDate" class="form-label">Start Date</label>
+                  <input type="date" class="form-control" id="startDate" name="startDate" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="endDate" class="form-label">End Date</label>
+                  <input type="date" class="form-control" id="endDate" name="endDate" required>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="purpose" class="form-label">Purpose of Travel</label>
+                <textarea class="form-control" id="purpose" name="purpose" rows="4" required></textarea>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="bi bi-send me-2"></i>Submit Travel Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="text-center mt-3">
+          <small class="text-muted">SAP Travel Request System - Prototype v1.0</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
